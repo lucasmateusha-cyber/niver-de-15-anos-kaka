@@ -1,0 +1,1531 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0A0515" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>15 Anos – Kailane 🌸</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Nunito:wght@300;400;500;600&family=Pinyon+Script&display=swap"
+    rel="stylesheet" media="print" onload="this.media='all'"
+  />
+  <noscript>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Nunito:wght@300;400;500;600&family=Pinyon+Script&display=swap" rel="stylesheet" />
+  </noscript>
+
+  <style>
+    /* ═══════════════════════════════════════
+       VARIÁVEIS
+    ═══════════════════════════════════════ */
+    :root {
+      --roxo-dk:   #3D1A5C;
+      --roxo:      #6B3A9A;
+      --roxo-md:   #8B5BB4;
+      --roxo-lt:   #B48DD0;
+      --lav:       #C4A0D4;
+      --lav-lt:    #E2CEED;
+      --lav-xlt:   #F2EBF8;
+      --ouro-dk:   #8A6020;
+      --ouro:      #B8882A;
+      --ouro-md:   #C8A060;
+      --ouro-lt:   #E4C882;
+      --ouro-xlt:  #F5E4B0;
+      --bg:        #0A0515;
+      --bg-card:   rgba(18, 6, 36, 0.92);
+      --txt:       #F0E8FA;
+      --txt-sub:   #D0B8E8;
+      --txt-muted: #A888C8;
+      --glass:     rgba(180, 141, 208, 0.09);
+      --glass-bd:  rgba(200, 160, 96, 0.28);
+      --ff-serif:  'Cormorant Garamond', Georgia, serif;
+      --ff-script: 'Pinyon Script', 'Brush Script MT', cursive;
+      --ff-sans:   'Nunito', 'Helvetica Neue', Arial, sans-serif;
+      --r:         1.25rem;
+      --px:        clamp(1.4rem, 6vw, 3.5rem);
+      --py:        clamp(3.5rem, 9vw, 6rem);
+    }
+
+    /* ═══════════════════════════════════════
+       RESET MÍNIMO
+    ═══════════════════════════════════════ */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0; padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /*
+      FIX iOS CRÍTICO #1:
+      - scroll-behavior: smooth no html (navegação via href="#ancora" funciona)
+      - SEM overflow-x: hidden no html — esse era o causador do glitch de scroll no Safari iOS
+        (overflow:hidden no html/body bloqueia o scroll nativo do iOS em certos casos)
+      - overflow-x só no body
+    */
+    html {
+      scroll-behavior: smooth;
+    }
+
+    /*
+      FIX iOS CRÍTICO #2 — body SEMPRE visível:
+      - background explícito e escuro para nunca aparecer branco
+      - opacity SEMPRE 1, NUNCA animada
+      - overflow-x:hidden só no body (não no html)
+    */
+    body {
+      background-color: #0A0515; /* fallback sólido antes das variáveis carregarem */
+      background: var(--bg);
+      color: var(--txt);
+      font-family: var(--ff-sans);
+      font-size: 17px;
+      line-height: 1.8;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      -webkit-text-size-adjust: 100%;
+      text-size-adjust: 100%;
+      /* NUNCA animar opacity do body — causa tela preta no iOS */
+    }
+
+    ::selection { background: var(--roxo-md); color: #fff; }
+
+    ::-webkit-scrollbar { width: 4px; }
+    ::-webkit-scrollbar-track { background: #0A0515; }
+    ::-webkit-scrollbar-thumb {
+      background: linear-gradient(var(--roxo-md), var(--ouro));
+      border-radius: 99px;
+    }
+
+    /* ═══════════════════════════════════════
+       CANVAS — NUNCA cobre conteúdo
+    ═══════════════════════════════════════ */
+    #particles-canvas {
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      /* z-index ZERO — abaixo de tudo */
+      z-index: 0;
+      pointer-events: none;
+      /* opacity baixo para não competir com conteúdo */
+      opacity: 0.7;
+    }
+
+    /* ═══════════════════════════════════════
+       BOTÃO MÚSICA
+    ═══════════════════════════════════════ */
+    #music-btn {
+      position: fixed; top: 1.1rem; right: 1.1rem;
+      /* z-index alto mas não extremo */
+      z-index: 100;
+      width: 3.4rem; height: 3.4rem;
+      min-width: 48px; min-height: 48px;
+      border-radius: 50%;
+      background: rgba(18, 6, 36, 0.95);
+      border: 1px solid rgba(200, 160, 96, 0.40);
+      color: var(--ouro-lt);
+      font-size: 1.25rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform .3s ease, box-shadow .3s ease;
+      box-shadow: 0 0 20px rgba(184,136,42,.25);
+      /* SEM backdrop-filter — causa glitch em elementos fixed no iOS */
+    }
+    @media (hover: hover) {
+      #music-btn:hover {
+        transform: scale(1.1);
+        box-shadow: 0 0 32px rgba(184,136,42,.50);
+      }
+    }
+    #music-btn.playing {
+      animation: ringPulse 2.4s ease-out infinite;
+    }
+    @keyframes ringPulse {
+      0%   { box-shadow: 0 0 0 0    rgba(184,136,42,.55); }
+      70%  { box-shadow: 0 0 0 16px rgba(184,136,42, 0); }
+      100% { box-shadow: 0 0 0 0    rgba(184,136,42, 0); }
+    }
+
+    /* ═══════════════════════════════════════
+       SEÇÕES — z-index 1 para ficar acima do canvas
+    ═══════════════════════════════════════ */
+    section {
+      position: relative;
+      z-index: 1;
+      padding: var(--py) var(--px);
+    }
+    .inner { max-width: 840px; margin: 0 auto; }
+
+    /* ═══════════════════════════════════════
+       TIPOGRAFIA
+    ═══════════════════════════════════════ */
+    h2 {
+      font-family: var(--ff-serif);
+      font-size: clamp(2.1rem, 5.5vw, 3.4rem);
+      font-weight: 500; color: var(--lav-xlt); line-height: 1.25;
+    }
+    h3 {
+      font-family: var(--ff-serif);
+      font-size: clamp(1.4rem, 3.5vw, 2rem);
+      font-weight: 500; color: var(--lav-xlt);
+    }
+    p { font-size: clamp(1rem, 2.6vw, 1.12rem); line-height: 1.85; color: var(--txt-sub); }
+    .script { font-family: var(--ff-script); line-height: 1.05; display: block; }
+    .gold {
+      background: linear-gradient(135deg, var(--ouro-md), var(--ouro-xlt), var(--ouro-md));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .badge {
+      display: inline-block;
+      font-family: var(--ff-sans);
+      font-size: .72rem; font-weight: 500;
+      letter-spacing: .28rem; text-transform: uppercase;
+      color: var(--ouro-md);
+      border: 1px solid rgba(200,160,96,.36);
+      padding: .32rem 1rem; border-radius: 99px;
+      margin-bottom: 1.1rem;
+    }
+
+    /* ═══════════════════════════════════════
+       UTILITÁRIOS
+    ═══════════════════════════════════════ */
+    .ornament {
+      text-align: center; margin: 1.8rem 0;
+      color: var(--ouro); letter-spacing: .55rem; font-size: 1.1rem; opacity: .65;
+    }
+    .divider {
+      width: 100%; max-width: 480px; height: 1px;
+      background: linear-gradient(90deg, transparent, var(--ouro-md), transparent);
+      margin: 1.8rem auto; opacity: .45;
+    }
+    .text-center { text-align: center; }
+    .flex-center { display: flex; flex-direction: column; align-items: center; }
+    .mt-sm { margin-top: .8rem; }
+    .mt-md { margin-top: 1.6rem; }
+
+    /* ═══════════════════════════════════════
+       FLOATERS DECO — z-index 0
+    ═══════════════════════════════════════ */
+    .deco {
+      position: fixed; pointer-events: none;
+      z-index: 0; /* abaixo do conteúdo */
+      font-size: 3rem; opacity: .05;
+    }
+    @keyframes floatEl {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      50%       { transform: translateY(-10px) rotate(4deg); }
+    }
+    .deco-tl { top:4%; left:1.5%; animation: floatEl 6.5s ease-in-out infinite; }
+    .deco-tr { top:7%; right:2%;  animation: floatEl 7.5s .5s ease-in-out infinite; }
+    .deco-bl { bottom:7%; left:2%; animation: floatEl 8s 1s ease-in-out infinite; }
+    .deco-br { bottom:4%; right:1.5%; animation: floatEl 7s 1.5s ease-in-out infinite; }
+
+    /* ═══════════════════════════════════════
+       CARDS
+       SEM backdrop-filter no mobile — trava iOS
+    ═══════════════════════════════════════ */
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--glass-bd);
+      border-radius: var(--r);
+      padding: clamp(1.6rem, 4.5vw, 2.6rem);
+      position: relative; overflow: hidden;
+    }
+    /* backdrop-filter APENAS em desktop com mouse — seguro */
+    @media (hover: hover) and (min-width: 768px) {
+      @supports (backdrop-filter: blur(1px)) {
+        .card { backdrop-filter: blur(12px); }
+      }
+    }
+    .card::before {
+      content: ''; position: absolute; inset: 0;
+      background: linear-gradient(135deg, rgba(180,141,208,.06) 0%, transparent 55%);
+      pointer-events: none; border-radius: inherit;
+    }
+    .card-glow {
+      box-shadow:
+        0 0 0 1px rgba(200,160,96,.10),
+        0 8px 36px rgba(0,0,0,.46),
+        0 0 60px rgba(107,58,154,.12);
+      transition: box-shadow .4s ease, transform .4s ease;
+    }
+    @media (hover: hover) {
+      .card-glow:hover {
+        box-shadow:
+          0 0 0 1px rgba(200,160,96,.38),
+          0 16px 52px rgba(0,0,0,.54),
+          0 0 80px rgba(107,58,154,.24);
+        transform: translateY(-4px);
+      }
+    }
+
+    /* ═══════════════════════════════════════
+       BOTÕES
+    ═══════════════════════════════════════ */
+    .btn {
+      display: inline-flex;
+      align-items: center; justify-content: center;
+      gap: .55rem; font-family: var(--ff-sans);
+      font-size: .82rem; font-weight: 600;
+      letter-spacing: .16rem; text-transform: uppercase;
+      padding: 1rem 2.4rem; border-radius: 99px; border: none;
+      cursor: pointer; text-decoration: none;
+      transition: all .32s ease; min-height: 48px;
+    }
+    .btn-gold {
+      background: linear-gradient(135deg, var(--ouro-md), var(--ouro-xlt), var(--ouro-md));
+      color: var(--roxo-dk);
+      box-shadow: 0 5px 26px rgba(184,136,42,.35);
+    }
+    @media (hover: hover) {
+      .btn-gold:hover {
+        transform: translateY(-2px) scale(1.02);
+        box-shadow: 0 10px 38px rgba(184,136,42,.55);
+      }
+    }
+    .btn-ghost {
+      background: transparent; color: var(--ouro-lt);
+      border: 1.5px solid rgba(200,160,96,.43);
+      font-size: .75rem; padding: .8rem 2rem;
+    }
+    @media (hover: hover) {
+      .btn-ghost:hover { background: rgba(200,160,96,.1); border-color: var(--ouro-lt); }
+    }
+    .btn-wa {
+      background: linear-gradient(135deg, #25D366, #128C7E);
+      color: #fff; font-size: .88rem; padding: 1.05rem 2.8rem;
+      box-shadow: 0 6px 28px rgba(37,211,102,.33);
+    }
+    @media (hover: hover) {
+      .btn-wa:hover {
+        box-shadow: 0 12px 42px rgba(37,211,102,.54);
+        transform: translateY(-3px) scale(1.02);
+      }
+    }
+
+    /* ═══════════════════════════════════════
+       REVEAL — SISTEMA CORRIGIDO PARA iOS
+
+       PRINCÍPIO: conteúdo SEMPRE visível por padrão.
+       A animação é um BÔNUS quando o JS funciona,
+       não um requisito para o conteúdo aparecer.
+
+       Como funciona:
+       1. Por padrão: opacity:1, transform:none (visível)
+       2. JS adiciona classe .js-anim ao body SOMENTE se
+          IntersectionObserver estiver disponível
+       3. Só então os .reveal ficam escondidos
+       4. Hard timeout de 600ms garante visibilidade mesmo se
+          o IO não disparar
+    ═══════════════════════════════════════ */
+
+    /* Estado padrão: VISÍVEL */
+    .reveal {
+      opacity: 1;
+      transform: none;
+      transition: opacity .65s ease, transform .65s ease;
+    }
+
+    /*
+      Estado animado — só ativo quando JS confirma
+      que o IntersectionObserver está funcionando
+    */
+    body.js-anim .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+    }
+    body.js-anim .reveal.visible {
+      opacity: 1;
+      transform: none;
+    }
+
+    .d1 { transition-delay: .08s; }
+    .d2 { transition-delay: .18s; }
+    .d3 { transition-delay: .28s; }
+
+    /* ═══════════════════════════════════════
+       ANIMAÇÕES DO HERO — fill-mode: forwards
+       (não "both" — com "both" o elemento começa
+       invisível e fica assim se a animação falhar)
+    ═══════════════════════════════════════ */
+    @keyframes heroFade {
+      from { opacity: 0; transform: translateY(18px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ═══════════════════════════════════════
+       HERO
+    ═══════════════════════════════════════ */
+    #hero {
+      min-height: 100vh;
+      /* -webkit-fill-available REMOVIDO — causa glitch de resize no iOS
+         quando a barra de endereços aparece/desaparece */
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding-top: 5rem;
+      padding-bottom: 5rem;
+      background:
+        radial-gradient(ellipse 75% 65% at 50% 0%, rgba(107,58,154,.28) 0%, transparent 68%),
+        radial-gradient(ellipse 50% 40% at 80% 85%, rgba(184,136,42,.12) 0%, transparent 60%),
+        #0A0515;
+    }
+
+    /*
+      fill-mode: forwards = elemento começa no estado normal (visível)
+      e fica no estado final da animação ao terminar.
+      Com "both" o elemento começa no estado "from" (opacity:0)
+      e fica invisível se a animação não disparar — era o bug.
+    */
+    .hero-eyebrow  { animation: heroFade .80s cubic-bezier(0.22,1,0.36,1) .10s forwards; }
+    .hero-name-wrap{ animation: heroFade .90s cubic-bezier(0.22,1,0.36,1) .28s forwards; }
+    .hero-tagline  { animation: heroFade .80s cubic-bezier(0.22,1,0.36,1) .48s forwards; }
+    .hero-btn-wrap { animation: heroFade .78s cubic-bezier(0.22,1,0.36,1) .64s forwards; }
+
+    /*
+      FAILSAFE de animação:
+      Se a animação CSS não disparar (iOS low-power mode, etc.),
+      todos os elementos do hero ficam visíveis com opacity:1 após 1.5s
+    */
+    .hero-eyebrow, .hero-name-wrap, .hero-tagline, .hero-btn-wrap {
+      opacity: 1; /* valor base — sobrescrito pela animação */
+    }
+
+    .hero-eyebrow {
+      font-size: .72rem; font-weight: 500; letter-spacing: .42rem;
+      text-transform: uppercase; color: var(--ouro-md); margin-bottom: 1.2rem;
+    }
+    .hero-name-wrap { position: relative; display: inline-block; }
+
+    /* NOME KAILANE — elegante, sem efeitos exagerados */
+    .hero-name {
+      font-family: var(--ff-script);
+      font-size: clamp(5.5rem, 20vw, 12rem);
+      line-height: 1;
+      background: linear-gradient(
+        150deg,
+        #C8A060 0%,
+        #F5E4B0 35%,
+        #E4C882 55%,
+        #F5E4B0 75%,
+        #B8882A 100%
+      );
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      filter: drop-shadow(0 2px 22px rgba(184,136,42,.26));
+    }
+
+    /* Shimmer sutil — intervalo longo = luxo, não ostentação */
+    .hero-name-shimmer {
+      position: absolute;
+      inset: -4px;
+      background: linear-gradient(
+        108deg,
+        transparent 30%,
+        rgba(255,242,195,.07) 48%,
+        rgba(255,250,215,.12) 50%,
+        rgba(255,242,195,.07) 52%,
+        transparent 70%
+      );
+      background-size: 300% 100%;
+      animation: subtleShimmer 9s ease-in-out infinite 3s;
+      pointer-events: none;
+      border-radius: 8px;
+    }
+    @keyframes subtleShimmer {
+      0%        { background-position: 200% 0; }
+      35%, 100% { background-position: -30% 0; }
+    }
+
+    .hero-tag {
+      position: absolute; top: -.8rem; right: -1.5rem;
+      font-family: var(--ff-serif);
+      font-size: clamp(.8rem, 2.5vw, 1.1rem);
+      font-style: italic; color: var(--lav);
+      background: rgba(10,5,21,.96);
+      border: 1px solid rgba(180,141,208,.28);
+      border-radius: 99px; padding: .2rem .9rem; white-space: nowrap;
+    }
+    @media (max-width: 480px) { .hero-tag { display: none; } }
+
+    .hero-tagline {
+      max-width: 580px; font-family: var(--ff-serif);
+      font-size: clamp(1.08rem, 3vw, 1.35rem);
+      font-style: italic; color: var(--lav-lt);
+      line-height: 1.95; margin: 2rem auto 2.8rem;
+    }
+
+    /* Scroll indicator — visível por padrão, animação de entrada discreta */
+    .hero-scroll {
+      position: absolute; bottom: 2.2rem; left: 50%;
+      transform: translateX(-50%);
+      display: flex; flex-direction: column;
+      align-items: center; gap: .45rem;
+      opacity: 0.38;
+      animation: scrollBob 3s ease-in-out infinite 1.8s;
+    }
+    @keyframes scrollBob {
+      0%, 100% { transform: translateX(-50%) translateY(0); }
+      50%       { transform: translateX(-50%) translateY(7px); }
+    }
+    .hero-scroll-line {
+      width: 1px; height: 2.8rem;
+      background: linear-gradient(to bottom, var(--ouro-md), transparent);
+    }
+    .hero-scroll-txt {
+      font-size: .58rem; letter-spacing: .25rem;
+      text-transform: uppercase; color: var(--ouro-md);
+    }
+
+    /* ═══════════════════════════════════════
+       BOAS-VINDAS
+    ═══════════════════════════════════════ */
+    #boas-vindas {
+      text-align: center;
+      background: linear-gradient(180deg, transparent, rgba(107,58,154,.09), transparent);
+    }
+
+    /* ═══════════════════════════════════════
+       TEMA
+    ═══════════════════════════════════════ */
+    #tema { text-align: center; }
+    .tema-box {
+      display: inline-block; position: relative;
+      padding: clamp(2rem,5vw,3.5rem) clamp(2rem,7vw,4.5rem);
+      border-radius: 2rem;
+      border: 1px solid rgba(200,160,96,.20);
+    }
+    .flores {
+      display: flex; justify-content: center;
+      flex-wrap: wrap; gap: 1.4rem; margin: 1.8rem 0;
+    }
+    .flor {
+      font-size: clamp(1.8rem,5vw,2.6rem); display: inline-block;
+      filter: drop-shadow(0 0 6px rgba(180,141,208,.40));
+      animation: floatEl var(--dur,3.5s) ease-in-out infinite var(--del,0s);
+    }
+    .tema-desc {
+      font-family: var(--ff-serif);
+      font-size: clamp(1.02rem,2.8vw,1.2rem);
+      font-style: italic; color: var(--lav-lt);
+      max-width: 440px; margin: 1rem auto 0; line-height: 1.9;
+    }
+
+    /* ═══════════════════════════════════════
+       TRAJE
+    ═══════════════════════════════════════ */
+    #traje { text-align: center; }
+    .palette-row {
+      display: flex; justify-content: center;
+      flex-wrap: wrap; gap: 1.4rem; margin: 2rem 0;
+    }
+    .swatch { display: flex; flex-direction: column; align-items: center; gap: .7rem; }
+    .swatch-circle {
+      width: clamp(3.8rem,9vw,5.5rem); height: clamp(3.8rem,9vw,5.5rem);
+      border-radius: 50%; border: 2px solid rgba(255,255,255,.12);
+      box-shadow: 0 4px 20px rgba(0,0,0,.38);
+      transition: transform .32s ease;
+    }
+    @media (hover: hover) {
+      .swatch:hover .swatch-circle { transform: scale(1.18) translateY(-5px); }
+    }
+    .swatch-name {
+      font-size: .65rem; font-weight: 500; letter-spacing: .14rem;
+      text-transform: uppercase; color: var(--txt-muted);
+    }
+
+    /* ═══════════════════════════════════════
+       PRESENTES
+    ═══════════════════════════════════════ */
+    #presentes { text-align: center; }
+    .gifts-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(clamp(110px,26vw,155px),1fr));
+      gap: 1rem; margin: 2.4rem 0;
+    }
+    .gift-card {
+      background: var(--glass); border: 1px solid var(--glass-bd);
+      border-radius: 1.1rem; padding: 1.3rem .9rem;
+      display: flex; flex-direction: column;
+      align-items: center; gap: .65rem;
+      transition: all .32s ease;
+    }
+    @media (hover: hover) {
+      .gift-card:hover {
+        border-color: rgba(200,160,96,.55);
+        transform: translateY(-4px);
+        background: rgba(107,58,154,.14);
+      }
+    }
+    .gift-icon { font-size: clamp(1.6rem,5vw,2.1rem); }
+    .gift-name {
+      font-size: clamp(.65rem,1.9vw,.75rem); font-weight: 500;
+      letter-spacing: .05rem; text-transform: uppercase;
+      color: var(--lav-lt); text-align: center; line-height: 1.5;
+    }
+    .gift-note {
+      font-size: .6rem; color: var(--txt-muted);
+      text-align: center; font-style: italic;
+      font-weight: 300; line-height: 1.4;
+    }
+    @media (max-width: 480px) { .gifts-grid { grid-template-columns: repeat(3,1fr); } }
+    @media (max-width: 360px) { .gifts-grid { grid-template-columns: repeat(2,1fr); } }
+    /* Card de livros — levemente destacado sem fugir do padrão */
+    .gift-card--livros {
+      border-color: rgba(180,141,208,.45);
+      background: rgba(107,58,154,.10);
+    }
+    .gift-card--livros .gift-name { color: var(--lav-xlt); }
+    .outros-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; margin: 2rem 0; }
+    @media (max-width: 440px) { .outros-grid { grid-template-columns: 1fr; } }
+
+    /* ═══════════════════════════════════════
+       PIX
+    ═══════════════════════════════════════ */
+    .pix-card { text-align: center; padding: clamp(2rem,5.5vw,3rem); position: relative; }
+    .pix-shimmer {
+      position: absolute; inset: -1px; border-radius: inherit;
+      pointer-events: none;
+      background: linear-gradient(
+        90deg,
+        transparent 0%,
+        rgba(200,160,96,.16) 35%,
+        rgba(229,200,130,.32) 50%,
+        rgba(200,160,96,.16) 65%,
+        transparent 100%
+      );
+      background-size: 220% 100%;
+      animation: pShimmer 4s ease-in-out infinite;
+    }
+    @keyframes pShimmer {
+      0%   { background-position: 220% 0; }
+      100% { background-position: -220% 0; }
+    }
+    .pix-key {
+      font-family: var(--ff-serif);
+      font-size: clamp(1.2rem,3.5vw,1.6rem);
+      color: var(--ouro-lt); letter-spacing: .06rem;
+      margin: .6rem 0; position: relative; z-index: 1;
+    }
+    .copy-btn {
+      background: rgba(184,136,42,.12);
+      border: 1px solid rgba(200,160,96,.36); color: var(--ouro-lt);
+      font-family: var(--ff-sans); font-size: .75rem; font-weight: 500;
+      letter-spacing: .1rem; padding: .6rem 1.5rem; border-radius: 99px;
+      cursor: pointer; transition: all .3s ease;
+      margin-top: .8rem; position: relative; z-index: 1; min-height: 44px;
+    }
+    .copy-btn.copied { background: rgba(37,211,102,.16); border-color: #25D366; color: #5adf8a; }
+
+    /* Toast */
+    #toast {
+      position: fixed; bottom: 2.5rem; left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: rgba(10,5,21,.97);
+      border: 1px solid rgba(37,211,102,.40); color: #5adf8a;
+      font-size: .82rem; font-weight: 500;
+      padding: .75rem 1.8rem; border-radius: 99px;
+      z-index: 200; opacity: 0; pointer-events: none;
+      white-space: nowrap;
+      transition: opacity .3s ease, transform .3s ease;
+    }
+    #toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    /* ═══════════════════════════════════════
+       CONTAGEM REGRESSIVA
+    ═══════════════════════════════════════ */
+    #countdown {
+      text-align: center;
+      background: linear-gradient(180deg, transparent, rgba(107,58,154,.10), transparent);
+    }
+    .cd-grid {
+      display: flex; justify-content: center;
+      gap: clamp(.6rem,2.5vw,1.8rem); flex-wrap: wrap; margin: 2.2rem 0;
+    }
+    .cd-unit { display: flex; flex-direction: column; align-items: center; gap: .5rem; }
+    .cd-box  {
+      background: var(--glass); border: 1px solid var(--glass-bd);
+      border-radius: .9rem; padding: .7rem clamp(.8rem,2.5vw,1.2rem);
+      min-width: clamp(3.8rem,12vw,6rem);
+      display: flex; align-items: center; justify-content: center;
+    }
+    .cd-num  {
+      font-family: var(--ff-serif);
+      font-size: clamp(2.4rem,7.5vw,4.8rem);
+      font-weight: 400; line-height: 1;
+      background: linear-gradient(135deg, var(--ouro-lt), var(--ouro-xlt));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      background-clip: text;
+      transition: opacity .15s ease;
+    }
+    .cd-num.tick { opacity: .3; }
+    .cd-label {
+      font-size: .62rem; font-weight: 500; letter-spacing: .2rem;
+      text-transform: uppercase; color: var(--txt-muted);
+    }
+    .cd-sep {
+      font-family: var(--ff-serif);
+      font-size: clamp(2.4rem,7.5vw,4.8rem);
+      color: rgba(200,160,96,.28); line-height: 1;
+      align-self: flex-start; margin-top: .7rem;
+    }
+    /* cd-done: display none é OK pois é substituído pelo cd-grid quando necessário */
+    #cd-done {
+      display: none; font-family: var(--ff-serif);
+      font-size: clamp(1.2rem,3.5vw,1.6rem);
+      font-style: italic; color: var(--ouro-lt);
+    }
+    /* Fallback para erro de data — nunca deve aparecer, mas existe */
+    #cd-fallback {
+      display: none; font-family: var(--ff-serif);
+      font-size: clamp(1rem,3vw,1.3rem);
+      font-style: italic; color: var(--lav-lt); margin-top: .8rem;
+    }
+    /* Animação leve na troca dos segundos — CSS puro */
+    @keyframes cdFlip {
+      0%   { opacity: .35; transform: translateY(-4px) scale(.96); }
+      100% { opacity: 1;   transform: translateY(0)    scale(1); }
+    }
+    .cd-num.cd-flip {
+      animation: cdFlip .22s ease-out forwards;
+    }
+    .event-dates-row {
+      display: flex; justify-content: center;
+      flex-wrap: wrap; gap: 1.2rem; margin-top: .4rem;
+    }
+    .event-date-pill {
+      display: flex; align-items: center; gap: .8rem;
+      background: rgba(10,5,21,.92);
+      border: 1px solid var(--glass-bd);
+      border-radius: 1.2rem; padding: .9rem 1.5rem;
+    }
+    .edp-icon  { font-size: 1.5rem; filter: drop-shadow(0 0 5px rgba(200,160,96,.40)); }
+    .edp-body  { display: flex; flex-direction: column; gap: .1rem; }
+    .edp-label {
+      font-size: .58rem; font-weight: 600; letter-spacing: .24rem;
+      text-transform: uppercase; color: var(--ouro-md);
+    }
+    .edp-value {
+      font-family: var(--ff-serif); font-size: 1.05rem;
+      font-style: italic; color: var(--lav-lt); line-height: 1.2;
+    }
+    .edp-sub { font-size: .62rem; color: var(--txt-muted); letter-spacing: .06rem; }
+    .edp-divider {
+      width: 1px; height: 2.8rem;
+      background: linear-gradient(to bottom, transparent, var(--ouro-md), transparent);
+      opacity: .28; align-self: center;
+    }
+    @media (max-width: 480px) { .edp-divider { display: none; } }
+
+    /* ═══════════════════════════════════════
+       EVENTO
+    ═══════════════════════════════════════ */
+    #evento { text-align: center; }
+    .event-grid {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 1.2rem; margin: 2rem 0;
+    }
+    @media (max-width: 540px) { .event-grid { grid-template-columns: 1fr; } }
+    .event-card {
+      display: flex; flex-direction: column;
+      align-items: center; gap: .75rem; padding: 2rem 1.4rem;
+    }
+    .event-icon { font-size: 2rem; filter: drop-shadow(0 0 7px rgba(200,160,96,.42)); }
+    .event-lbl  {
+      font-size: .62rem; font-weight: 500; letter-spacing: .26rem;
+      text-transform: uppercase; color: var(--ouro-md);
+    }
+    .event-val  {
+      font-family: var(--ff-serif);
+      font-size: clamp(1rem,2.8vw,1.15rem);
+      color: var(--lav-lt); font-style: italic;
+      line-height: 1.75; text-align: center;
+    }
+    .event-time {
+      font-size: clamp(2.2rem,7vw,3.5rem);
+      font-weight: 300; color: var(--ouro-lt);
+    }
+
+    /* ═══════════════════════════════════════
+       CONFIRMAÇÃO
+    ═══════════════════════════════════════ */
+    #confirmacao { text-align: center; }
+    .confirm-card {
+      max-width: 560px; width: 100%;
+      margin: 0 auto; text-align: center;
+      padding: clamp(2rem,5vw,3rem);
+    }
+    .confirm-lead {
+      font-family: var(--ff-serif);
+      font-size: clamp(1.3rem,4vw,1.9rem);
+      font-style: italic; color: var(--lav-lt); margin-bottom: 1.2rem;
+    }
+    .confirm-body {
+      font-size: clamp(.9rem,2.4vw,1.02rem);
+      color: var(--txt-sub); line-height: 1.85; margin-bottom: 1.8rem;
+    }
+    .confirm-number { font-size: .82rem; color: var(--txt-muted); margin-top: .9rem; }
+
+    /* ═══════════════════════════════════════
+       FINAL
+    ═══════════════════════════════════════ */
+    #final {
+      text-align: center;
+      background: radial-gradient(ellipse 65% 55% at 50% 100%, rgba(107,58,154,.18) 0%, transparent 70%);
+    }
+    #final .inner { display: flex; flex-direction: column; align-items: center; }
+    .final-text  {
+      font-family: var(--ff-serif);
+      font-size: clamp(1.05rem,3vw,1.28rem);
+      font-style: italic; color: var(--lav-lt);
+      max-width: 600px; line-height: 2; margin: .8rem auto;
+    }
+    .final-sig   {
+      font-family: var(--ff-script);
+      font-size: clamp(3rem,8vw,5rem);
+      color: var(--ouro-lt); margin-top: 2rem;
+      filter: drop-shadow(0 0 20px rgba(184,136,42,.34));
+    }
+    .final-credit {
+      margin-top: 2.5rem; font-size: .65rem; letter-spacing: .22rem;
+      text-transform: uppercase; color: var(--txt-muted); opacity: .50;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Decorações fixas — z-index 0 (nunca cobrem conteúdo) -->
+  <div class="deco deco-tl" aria-hidden="true">🌸</div>
+  <div class="deco deco-tr" aria-hidden="true">🌺</div>
+  <div class="deco deco-bl" aria-hidden="true">🌷</div>
+  <div class="deco deco-br" aria-hidden="true">✿</div>
+
+  <!-- Canvas partículas — z-index 0 -->
+  <canvas id="particles-canvas" aria-hidden="true"></canvas>
+
+  <!-- Botão música — z-index 100 -->
+  <button id="music-btn" aria-label="Ativar música" title="Ativar música">🎵</button>
+
+  <!-- Toast Pix — z-index 200 -->
+  <div id="toast" role="alert" aria-live="polite">✓ Chave Pix copiada!</div>
+
+
+  <!-- ══════════════════════════════════════
+       HERO
+  ══════════════════════════════════════ -->
+  <section id="hero">
+    <p class="hero-eyebrow">✦ Uma noite inesquecível ✦</p>
+
+    <div class="hero-name-wrap">
+      <h1 class="hero-name">Kailane</h1>
+      <div class="hero-name-shimmer" aria-hidden="true"></div>
+      <span class="hero-tag">15 anos</span>
+    </div>
+
+    <p class="hero-tagline">
+      "Entre sonhos e realidade, chegaram os 15 anos da Kailane…<br />
+      e a sua presença irá torná-lo ainda mais especial!"
+    </p>
+
+    <div class="hero-btn-wrap">
+      <!--
+        FIX CRÍTICO #3 — botão "Ver convite":
+        Usa href puro com âncora (#boas-vindas).
+        O scroll-behavior:smooth no CSS cuida da animação.
+        ZERO JavaScript para navegar — máxima compatibilidade iOS.
+      -->
+      <a href="#boas-vindas" class="btn btn-gold">✦ &nbsp;Ver convite&nbsp; ✦</a>
+    </div>
+
+    <div class="hero-scroll" aria-hidden="true">
+      <div class="hero-scroll-line"></div>
+      <span class="hero-scroll-txt">scroll</span>
+    </div>
+  </section>
+
+
+  <!-- ══════════════════════════════════════
+       BOAS-VINDAS
+  ══════════════════════════════════════ -->
+  <section id="boas-vindas">
+    <div class="inner text-center">
+      <div class="reveal">
+        <div class="ornament">✦ ❀ ✦</div>
+        <span class="badge">Guia da Festa</span>
+        <h2>Sejam bem-vindos!</h2>
+        <div class="divider"></div>
+        <p style="max-width:560px;margin:0 auto;">
+          Preparamos este guia com carinho para que todos possam aproveitar
+          cada detalhe da celebração dos 15 anos da Kailane.
+        </p>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ══════════════════════════════════════
+       TEMA
+  ══════════════════════════════════════ -->
+  <section id="tema">
+    <div class="inner text-center">
+      <div class="reveal flex-center">
+        <span class="badge">O Tema</span>
+        <div class="tema-box">
+          <span class="script gold" style="font-size:clamp(3rem,9vw,6rem);">Jardim Encantado</span>
+          <div class="flores mt-md">
+            <span class="flor" style="--dur:3.2s;--del:0s">🌸</span>
+            <span class="flor" style="--dur:4.1s;--del:.3s">🌿</span>
+            <span class="flor" style="--dur:3.5s;--del:.6s">🌺</span>
+            <span class="flor" style="--dur:4.4s;--del:.1s">✨</span>
+            <span class="flor" style="--dur:3.8s;--del:.9s">🌷</span>
+            <span class="flor" style="--dur:4.0s;--del:.4s">🍃</span>
+            <span class="flor" style="--dur:3.3s;--del:.7s">🌼</span>
+          </div>
+          <p class="tema-desc">
+            Um ambiente mágico, delicado e cheio de encanto, inspirado na
+            beleza da natureza e em um toque de fantasia.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ══════════════════════════════════════
+       TRAJE
+  ══════════════════════════════════════ -->
+  <section id="traje">
+    <div class="inner text-center">
+      <div class="reveal flex-center">
+        <span class="badge">Dress Code</span>
+        <h2 class="gold">Traje</h2>
+        <div class="divider"></div>
+        <div class="card card-glow" style="max-width:500px;width:100%;text-align:center;">
+          <p style="font-family:var(--ff-serif);font-size:clamp(1.5rem,4.5vw,2.2rem);color:var(--lav-lt);font-style:italic;margin-bottom:.5rem;">Esporte Fino</p>
+          <p class="badge mt-sm">Sugestão de cores</p>
+          <div class="palette-row">
+            <div class="swatch"><div class="swatch-circle" style="background:linear-gradient(135deg,#E2CEED,#C4A0D4);"></div><span class="swatch-name">Lavanda</span></div>
+            <div class="swatch"><div class="swatch-circle" style="background:linear-gradient(135deg,#8B5BB4,#6B3A9A);"></div><span class="swatch-name">Roxo</span></div>
+            <div class="swatch"><div class="swatch-circle" style="background:linear-gradient(135deg,#E4C882,#B8882A);"></div><span class="swatch-name">Dourado</span></div>
+            <div class="swatch"><div class="swatch-circle" style="background:linear-gradient(135deg,#3D1A5C,#1E0830);"></div><span class="swatch-name">Vinho</span></div>
+            <div class="swatch"><div class="swatch-circle" style="background:linear-gradient(135deg,#F5F0E8,#E8DDCA);border:1px solid rgba(255,255,255,.18);"></div><span class="swatch-name">Creme</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ══════════════════════════════════════
+       PRESENTES
+  ══════════════════════════════════════ -->
+  <section id="presentes">
+    <div class="inner">
+      <div class="reveal text-center">
+        <span class="badge">Presentes</span>
+        <h2 class="gold">Lista de Presentes</h2>
+        <div class="divider"></div>
+        <p style="max-width:540px;margin:0 auto;font-family:var(--ff-serif);font-size:clamp(1.02rem,2.8vw,1.18rem);font-style:italic;color:var(--txt-sub);">
+          Sua presença já é o maior presente! Mas, caso deseje presentear, aqui vão algumas sugestões:
+        </p>
+      </div>
+
+      <div class="gifts-grid reveal d1">
+        <div class="gift-card"><span class="gift-icon">🌸</span><span class="gift-name">Perfumes</span><span class="gift-note">Doces e suaves</span></div>
+        <div class="gift-card"><span class="gift-icon">💐</span><span class="gift-name">Body Splash</span></div>
+        <div class="gift-card"><span class="gift-icon">🧴</span><span class="gift-name">Cremes</span></div>
+        <div class="gift-card"><span class="gift-icon">💇‍♀️</span><span class="gift-name">Cabelo</span><span class="gift-note">Kits e produtos</span></div>
+        <div class="gift-card"><span class="gift-icon">✨</span><span class="gift-name">Skincare</span><span class="gift-note">Kit completo</span></div>
+        <div class="gift-card"><span class="gift-icon">💄</span><span class="gift-name">Maquiagens</span></div>
+        <div class="gift-card"><span class="gift-icon">🎧</span><span class="gift-name">Fones de Ouvido</span></div>
+        <div class="gift-card"><span class="gift-icon">💅</span><span class="gift-name">Manicure</span><span class="gift-note">Kit completo</span></div>
+        <div class="gift-card"><span class="gift-icon">👗</span><span class="gift-name">Roupas</span><span class="gift-note">Vestidos, saias, blusas, moletons, pijamas · tam. G</span></div>
+        <div class="gift-card"><span class="gift-icon">👠</span><span class="gift-name">Calçados</span><span class="gift-note">Sapatos, scarpin, sandálias, botas · nº 39</span></div>
+        <div class="gift-card"><span class="gift-icon">💎</span><span class="gift-name">Acessórios</span><span class="gift-note">Relógio, bolsas, acess. cabelo, óculos de sol</span></div>
+        <div class="gift-card"><span class="gift-icon">📱</span><span class="gift-name">Eletrônicos</span></div>
+        <div class="gift-card"><span class="gift-icon">📓</span><span class="gift-name">Papelaria</span></div>
+        <div class="gift-card"><span class="gift-icon">🍫</span><span class="gift-name">Chocolates</span></div>
+        <div class="gift-card"><span class="gift-icon">🧩</span><span class="gift-name">Quebra-cabeça</span></div>
+        <div class="gift-card"><span class="gift-icon">🪴</span><span class="gift-name">Decoração</span><span class="gift-note">Luminária, almofadas etc.</span></div>
+        <div class="gift-card"><span class="gift-icon">💍</span><span class="gift-name">Porta-joias</span></div>
+        <div class="gift-card gift-card--livros"><span class="gift-icon">📚</span><span class="gift-name">Livros</span><span class="gift-note">Clarice Lispector, Machado de Assis, Augusto Cury</span></div>
+      </div>
+
+      <div class="reveal d2 text-center" style="margin-top:1rem;">
+        <span class="badge">Outras Opções</span>
+        <div class="outros-grid">
+          <div class="card card-glow" style="text-align:center;padding:2rem 1.5rem;">
+            <div style="font-size:2.2rem;margin-bottom:.8rem;">🎁</div>
+            <h3 style="color:var(--lav-lt);margin-bottom:.5rem;">Vale-Presente</h3>
+            <p style="font-size:.9rem;color:var(--txt-muted);">Em qualquer loja de sua preferência</p>
+          </div>
+          <div class="card card-glow pix-card">
+            <div class="pix-shimmer"></div>
+            <div style="font-size:2.2rem;margin-bottom:.8rem;position:relative;z-index:1;">💛</div>
+            <h3 style="color:var(--lav-lt);margin-bottom:.4rem;position:relative;z-index:1;">Chave Pix</h3>
+            <p class="pix-key">087.529.921-01</p>
+            <p style="font-size:.8rem;color:var(--txt-muted);margin-bottom:.4rem;position:relative;z-index:1;">CPF · Kailane Coutinho da Silva</p>
+            <button class="copy-btn" id="pix-copy" onclick="copyPix()">Copiar chave Pix</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ══════════════════════════════════════
+       CONTAGEM REGRESSIVA
+  ══════════════════════════════════════ -->
+  <section id="countdown">
+    <div class="inner text-center">
+      <div class="reveal flex-center">
+        <span class="badge">Faltam apenas…</span>
+        <h2>Contagem Regressiva</h2>
+        <div class="cd-grid">
+          <div class="cd-unit"><div class="cd-box"><div class="cd-num" id="cd-dias">00</div></div><span class="cd-label">Dias</span></div>
+          <div class="cd-sep">:</div>
+          <div class="cd-unit"><div class="cd-box"><div class="cd-num" id="cd-horas">00</div></div><span class="cd-label">Horas</span></div>
+          <div class="cd-sep">:</div>
+          <div class="cd-unit"><div class="cd-box"><div class="cd-num" id="cd-min">00</div></div><span class="cd-label">Min</span></div>
+          <div class="cd-sep">:</div>
+          <div class="cd-unit"><div class="cd-box"><div class="cd-num" id="cd-seg">00</div></div><span class="cd-label">Seg</span></div>
+        </div>
+        <div id="cd-done">✨ A festa chegou! Que noite mágica! ✨</div>
+        <p id="cd-fallback">03 de maio de 2026 às 17h00</p>
+        <div class="divider" style="margin:1.4rem auto .8rem;"></div>
+        <div class="event-dates-row reveal d2">
+          <div class="event-date-pill">
+            <span class="edp-icon">🎂</span>
+            <div class="edp-body">
+              <span class="edp-label">Aniversário</span>
+              <span class="edp-value">29 de Abril</span>
+              <span class="edp-sub">Quarta-feira · 2026</span>
+            </div>
+          </div>
+          <div class="edp-divider" aria-hidden="true"></div>
+          <div class="event-date-pill">
+            <span class="edp-icon">✨</span>
+            <div class="edp-body">
+              <span class="edp-label">Festa</span>
+              <span class="edp-value">03 de Maio · 17h</span>
+              <span class="edp-sub">Domingo · 2026</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ══════════════════════════════════════
+       EVENTO
+  ══════════════════════════════════════ -->
+  <section id="evento">
+    <div class="inner">
+      <div class="reveal text-center">
+        <span class="badge">O Grande Dia</span>
+        <h2>Informações do Evento</h2>
+        <div class="divider"></div>
+        <div class="event-grid">
+          <div class="card card-glow event-card reveal d1">
+            <div class="event-icon">📍</div>
+            <div class="event-lbl">Local</div>
+            <div class="event-val">
+              Salão MB Eventos<br />
+              Av. das Palmeiras, Parque Rio Branco<br />
+              Valparaíso – GO<br />
+              <small style="font-size:.85em;opacity:.70;">(em frente à caixa d'água da Saneago<br />e ao lado da câmara legislativa)</small>
+            </div>
+            <a href="https://share.google/ZCEvlfk23ROcL33w8" target="_blank" rel="noopener noreferrer" class="btn btn-ghost mt-sm">🗺️ &nbsp;Ver no mapa</a>
+          </div>
+          <div class="card card-glow event-card reveal d2">
+            <div class="event-icon">🕢</div>
+            <div class="event-lbl">Data & Horário</div>
+            <div class="event-val event-time">17:00h</div>
+            <div style="font-size:.78rem;letter-spacing:.1rem;color:var(--txt-muted);margin-top:.3rem;">Domingo · 03 de maio de 2026</div>
+            <div class="divider" style="margin:1rem auto;"></div>
+            <div class="event-lbl">Aniversário</div>
+            <div style="font-family:var(--ff-serif);font-size:1rem;font-style:italic;color:var(--lav-lt);">29 de abril de 2026</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ══════════════════════════════════════
+       CONFIRMAÇÃO
+  ══════════════════════════════════════ -->
+  <section id="confirmacao">
+    <div class="inner">
+      <div class="reveal flex-center text-center">
+        <span class="badge">RSVP</span>
+        <h2 class="gold">Confirmação de Presença</h2>
+        <div class="divider"></div>
+        <div class="card card-glow confirm-card">
+          <p class="confirm-lead">"Sua presença é indispensável!"</p>
+          <p class="confirm-body">
+            Confirme sua presença até o dia
+            <strong style="color:var(--ouro-lt);">29/04</strong>,
+            informando seu nome completo e também o nome completo
+            da sua família ou acompanhante.
+          </p>
+          <a href="https://w.app/xbrxbs" target="_blank" rel="noopener noreferrer" class="btn btn-wa">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/>
+            </svg>
+            Confirmar pelo WhatsApp
+          </a>
+          <p class="confirm-number">(61) 99890-6615</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ══════════════════════════════════════
+       FINAL
+  ══════════════════════════════════════ -->
+  <section id="final">
+    <div class="inner">
+      <div class="reveal flex-center text-center" style="width:100%;">
+        <div class="ornament" style="font-size:1.5rem;opacity:.50;">❀ ✦ ❀</div>
+        <p class="final-text">
+          "Este guia foi preparado com muito carinho e estará disponível para
+          acesso até o dia da festa — e também depois, para quem quiser
+          reviver cada detalhe desse dia inesquecível."
+        </p>
+        <div class="divider"></div>
+        <p class="final-text">
+          "Tire muitas fotos, aproveite cada instante, esqueça a dieta e
+          venha viver essa noite mágica ao meu lado!"
+        </p>
+        <div class="final-sig">Kailane 🌸</div>
+        <p class="final-credit">✦ 15 Anos · Jardim Encantado · 2026 ✦</p>
+      </div>
+    </div>
+  </section>
+
+
+  <script>
+  (function () {
+    'use strict';
+
+    /* ─────────────────────────────────────
+       REVEAL — Sistema à prova de falhas iOS
+
+       Estratégia:
+       1. CSS: .reveal é VISÍVEL por padrão (opacity:1)
+       2. JS adiciona body.js-anim APENAS se IO disponível
+       3. Isso ativa o CSS que esconde os .reveal
+       4. IO os torna visíveis ao entrar na tela
+       5. Hard timeout de 500ms força tudo visível
+          caso IO não dispare (iOS background tab, etc.)
+    ───────────────────────────────────── */
+    var reveals = document.querySelectorAll('.reveal');
+
+    function forceVisible() {
+      reveals.forEach(function(el) { el.classList.add('visible'); });
+    }
+
+    if ('IntersectionObserver' in window) {
+      /* Só esconde os elementos SE o IO estiver disponível */
+      document.body.classList.add('js-anim');
+
+      var io = new IntersectionObserver(function(entries) {
+        entries.forEach(function(e) {
+          if (e.isIntersecting) {
+            e.target.classList.add('visible');
+            io.unobserve(e.target);
+          }
+        });
+      }, { threshold: 0.05, rootMargin: '0px 0px -10px 0px' });
+
+      reveals.forEach(function(el) { io.observe(el); });
+
+      /*
+        Hard timeout — failsafe crítico para iOS:
+        se após 600ms qualquer .reveal ainda não estiver visível,
+        força todos. Cobre o caso em que o IO não dispara
+        (aba em background, low-power mode, etc.)
+      */
+      setTimeout(forceVisible, 600);
+    }
+    /* Se não há IO: conteúdo já está visível (estado padrão do CSS) */
+
+    /* ─────────────────────────────────────
+       CANVAS DE PARTÍCULAS
+       Adiado via requestIdleCallback para
+       não bloquear o primeiro frame
+    ───────────────────────────────────── */
+    function initParticles() {
+      var canvas = document.getElementById('particles-canvas');
+      if (!canvas || !canvas.getContext) return;
+      var ctx = canvas.getContext('2d');
+      var W = 0, H = 0, pts = [], raf = null;
+      var SYMS   = ['✦','✧','·','⋆','✿','❀'];
+      var COLORS = [
+        [184,136,42],[180,141,208],[228,200,130],[226,206,237],[107,58,154]
+      ];
+
+      function resize() {
+        W = canvas.width  = window.innerWidth;
+        H = canvas.height = window.innerHeight;
+      }
+      function rnd(a,b) { return Math.random()*(b-a)+a; }
+      function mkPt() {
+        var c = COLORS[0|Math.random()*COLORS.length];
+        return {
+          x:rnd(0,W), y:rnd(0,H), sz:rnd(5,10),
+          a:rnd(.04,.20), vx:rnd(-.12,.12), vy:rnd(-.20,-.05),
+          rot:rnd(0,6.28), vr:rnd(-.006,.006),
+          ph:rnd(0,6.28), ps:rnd(.006,.020),
+          sym:SYMS[0|Math.random()*SYMS.length],
+          r:c[0], g:c[1], b:c[2]
+        };
+      }
+      function init() {
+        var n = window.innerWidth < 768 ? 12 : Math.min(0|(W*H/28000), 36);
+        pts = [];
+        for (var i = 0; i < n; i++) pts.push(mkPt());
+      }
+      function draw() {
+        ctx.clearRect(0,0,W,H);
+        for (var i = 0; i < pts.length; i++) {
+          var p = pts[i];
+          p.x += p.vx; p.y += p.vy; p.rot += p.vr; p.ph += p.ps;
+          var al = p.a*(0.6+0.4*Math.sin(p.ph));
+          if (p.y < -25) { p.y = H+8; p.x = rnd(0,W); }
+          if (p.x < -18) p.x = W+8;
+          if (p.x > W+18) p.x = -8;
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate(p.rot);
+          ctx.globalAlpha = al;
+          ctx.font = p.sz+'px serif';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillStyle = 'rgba('+p.r+','+p.g+','+p.b+','+al+')';
+          ctx.fillText(p.sym, 0, 0);
+          ctx.restore();
+        }
+        raf = requestAnimationFrame(draw);
+      }
+      document.addEventListener('visibilitychange', function() {
+        if (document.hidden) {
+          if (raf) { cancelAnimationFrame(raf); raf = null; }
+        } else {
+          if (!raf) raf = requestAnimationFrame(draw);
+        }
+      });
+      var rt;
+      window.addEventListener('resize', function() {
+        clearTimeout(rt);
+        rt = setTimeout(function() { resize(); init(); }, 300);
+      });
+      resize(); init();
+      raf = requestAnimationFrame(draw);
+    }
+
+    if (window.requestIdleCallback) {
+      requestIdleCallback(initParticles, { timeout: 2500 });
+    } else {
+      setTimeout(initParticles, 300);
+    }
+
+    /* ─────────────────────────────────────
+       CONTAGEM REGRESSIVA — iOS Safe
+
+       CRÍTICO: nunca usar strings "2026-05-03 17:00:00"
+       no construtor Date() — Safari retorna NaN.
+
+       Usamos new Date(ano, mês-1, dia, h, m, s)
+       → data LOCAL do dispositivo, sem ambiguidade.
+       Mês começa em 0: maio = 4.
+
+       Festa: 03/05/2026 às 17:00 (horário de Brasília).
+       Quem estiver no fuso -3 vê 17h; outros verão
+       ajustado ao fuso local — comportamento correto.
+    ───────────────────────────────────── */
+    var TARGET = new Date(2026, 4, 3, 17, 0, 0).getTime();
+
+    var elD    = document.getElementById('cd-dias');
+    var elH    = document.getElementById('cd-horas');
+    var elM    = document.getElementById('cd-min');
+    var elS    = document.getElementById('cd-seg');
+    var elDone = document.getElementById('cd-done');
+    var elGrid = document.querySelector('.cd-grid');
+    var elFail = document.getElementById('cd-fallback');
+
+    /* Valida que TARGET não é NaN (nunca deve ser, mas por segurança) */
+    if (isNaN(TARGET)) {
+      /* Fallback absoluto: esconde grid, mostra texto fixo */
+      if (elGrid) elGrid.style.display = 'none';
+      if (elFail) elFail.style.display = 'block';
+    }
+
+    function p2(n) {
+      var v = parseInt(n, 10);
+      if (isNaN(v) || v < 0) v = 0;
+      return v < 10 ? '0'+v : ''+v;
+    }
+
+    var lastSec = -1;
+
+    function tick() {
+      var now  = Date.now();
+      var diff = TARGET - now;
+
+      /* Expirou → mostra mensagem de festa */
+      if (diff <= 0) {
+        if (elGrid) elGrid.style.display = 'none';
+        if (elDone) { elDone.style.display = 'block'; }
+        return;
+      }
+
+      /* Cálculo robusto — sem bitwise para evitar overflow em diffs grandes */
+      var totalSec = Math.floor(diff / 1000);
+      var s = totalSec % 60;
+      var totalMin = Math.floor(totalSec / 60);
+      var m = totalMin % 60;
+      var totalHr  = Math.floor(totalMin / 60);
+      var h = totalHr % 24;
+      var d = Math.floor(totalHr / 24);
+
+      /* Animação leve nos segundos — só quando o valor muda */
+      if (s !== lastSec) {
+        lastSec = s;
+        if (elS) {
+          elS.classList.remove('cd-flip');
+          /* forçar reflow para reiniciar animação */
+          void elS.offsetWidth;
+          elS.classList.add('cd-flip');
+        }
+      }
+
+      if (elD) elD.textContent = p2(d);
+      if (elH) elH.textContent = p2(h);
+      if (elM) elM.textContent = p2(m);
+      if (elS) elS.textContent = p2(s);
+    }
+
+    /* Execução imediata + intervalo de 500ms (mais responsivo no iOS) */
+    tick();
+    setInterval(tick, 500);
+
+    /* ─────────────────────────────────────
+       COPIAR PIX
+    ───────────────────────────────────── */
+    function showToast(msg) {
+      var t = document.getElementById('toast');
+      if (!t) return;
+      t.textContent = msg;
+      t.classList.add('show');
+      setTimeout(function(){ t.classList.remove('show'); }, 2800);
+    }
+    function fbCopy(text) {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.cssText = 'position:fixed;top:-9999px;left:-9999px;opacity:0;';
+      document.body.appendChild(ta);
+      ta.focus(); ta.select(); ta.setSelectionRange(0, text.length);
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch(e) {}
+      document.body.removeChild(ta);
+      return ok;
+    }
+    window.copyPix = function() {
+      var key = '087.529.921-01';
+      var btn = document.getElementById('pix-copy');
+      function onOk() {
+        if (btn) {
+          btn.textContent = '✓ Copiado!';
+          btn.classList.add('copied');
+          setTimeout(function(){
+            btn.textContent = 'Copiar chave Pix';
+            btn.classList.remove('copied');
+          }, 2600);
+        }
+        showToast('✓ Chave Pix copiada com sucesso!');
+      }
+      function onFail() {
+        if (fbCopy(key)) onOk();
+        else { if (btn) btn.textContent = key; showToast('Copie: '+key); }
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(key).then(onOk).catch(function(){
+          fbCopy(key) ? onOk() : onFail();
+        });
+      } else {
+        fbCopy(key) ? onOk() : onFail();
+      }
+    };
+
+    /* ─────────────────────────────────────
+       MÚSICA — Web Audio API
+       Compatível com Safari iOS 15+
+
+       Regras iOS obrigatórias:
+       1. AudioContext criado DENTRO do handler de clique
+       2. ac.resume() chamado no mesmo gesto
+       3. Sem autoplay
+       4. Volume alto: masterGain = 0.50
+    ───────────────────────────────────── */
+    var mbtn   = document.getElementById('music-btn');
+    var AC     = window.AudioContext || window.webkitAudioContext;
+    var ac     = null;
+    var mGain  = null;
+    var playing    = false;
+    var droneNodes = [];
+    var loopTimer  = null;
+
+    function mkReverb() {
+      var sr  = ac.sampleRate;
+      var len = Math.floor(sr * 2.0);
+      var buf = ac.createBuffer(2, len, sr);
+      for (var c = 0; c < 2; c++) {
+        var ch = buf.getChannelData(c);
+        for (var i = 0; i < len; i++) {
+          ch[i] = (Math.random()*2-1) * Math.pow(1-i/len, 2.4);
+        }
+      }
+      var cv = ac.createConvolver();
+      cv.buffer = buf;
+      return cv;
+    }
+
+    function playNote(freq, t, dur, dest) {
+      var o = ac.createOscillator();
+      var g = ac.createGain();
+      o.type = 'sine';
+      o.frequency.setValueAtTime(freq, t);
+      g.gain.setValueAtTime(0, t);
+      g.gain.linearRampToValueAtTime(0.22, t+0.06);
+      g.gain.setValueAtTime(0.20, t+dur*0.5);
+      g.gain.exponentialRampToValueAtTime(0.001, t+dur-0.02);
+      o.connect(g); g.connect(dest);
+      o.start(t); o.stop(t+dur);
+    }
+
+    var NS = [523,587,659,698,784,880,988,1047,988,880,784,698,659,587,523,494];
+    var DS = [.5,.5,.5,.5,.5,.5,.5,1,.5,.5,.5,.5,.5,.5,.5,1];
+
+    function runMelody(startT, dest) {
+      var t = startT;
+      NS.forEach(function(f,i){ playNote(f,t,DS[i],dest); t+=DS[i]; });
+      return t;
+    }
+
+    function startDrone(dest) {
+      [261,329,392].forEach(function(f) {
+        var o = ac.createOscillator(), g = ac.createGain();
+        o.type = 'sine';
+        o.frequency.setValueAtTime(f, ac.currentTime);
+        g.gain.setValueAtTime(0, ac.currentTime);
+        g.gain.linearRampToValueAtTime(0.025, ac.currentTime+0.8);
+        o.connect(g); g.connect(dest);
+        o.start();
+        droneNodes.push({o:o, g:g});
+      });
+    }
+    function stopDrone() {
+      droneNodes.forEach(function(d){
+        var t = ac.currentTime;
+        d.g.gain.cancelScheduledValues(t);
+        d.g.gain.setValueAtTime(d.g.gain.value, t);
+        d.g.gain.exponentialRampToValueAtTime(0.0001, t+0.7);
+        d.o.stop(t+0.9);
+      });
+      droneNodes = [];
+    }
+
+    function initAudio() {
+      if (!AC) return false;
+      try {
+        ac    = new AC();
+        mGain = ac.createGain();
+        mGain.gain.setValueAtTime(0.50, ac.currentTime);
+        mGain.connect(ac.destination);
+
+        var rv    = mkReverb();
+        var rvGain = ac.createGain();
+        rvGain.gain.setValueAtTime(0.26, ac.currentTime);
+        rv.connect(rvGain);
+        rvGain.connect(mGain);
+
+        startDrone(rvGain);
+
+        var nextT = ac.currentTime + 0.2;
+        (function loop() {
+          var end   = runMelody(nextT, rvGain);
+          var delay = Math.max(0, (end - ac.currentTime - 0.2)*1000);
+          loopTimer = setTimeout(function(){
+            nextT = end;
+            if (playing) loop();
+          }, delay);
+        })();
+
+        return true;
+      } catch(e) {
+        ac = null;
+        return false;
+      }
+    }
+
+    function setPlay(v) {
+      playing = v;
+      if (!mbtn) return;
+      mbtn.textContent = v ? '⏸' : '🎵';
+      mbtn.setAttribute('aria-label', v ? 'Pausar música' : 'Ativar música');
+      v ? mbtn.classList.add('playing') : mbtn.classList.remove('playing');
+    }
+
+    if (mbtn) {
+      mbtn.addEventListener('click', function() {
+        if (!AC) { mbtn.style.display = 'none'; return; }
+
+        /* Primeira interação — cria tudo no mesmo gesto (requisito iOS) */
+        if (!ac) {
+          if (!initAudio()) return;
+          if (ac.state === 'suspended') {
+            ac.resume().then(function(){ setPlay(true); });
+          } else {
+            setPlay(true);
+          }
+          return;
+        }
+
+        /* Toggle */
+        if (playing) {
+          mGain.gain.cancelScheduledValues(ac.currentTime);
+          mGain.gain.setValueAtTime(mGain.gain.value, ac.currentTime);
+          mGain.gain.exponentialRampToValueAtTime(0.0001, ac.currentTime+0.4);
+          clearTimeout(loopTimer);
+          stopDrone();
+          setTimeout(function(){
+            ac.suspend().then(function(){ setPlay(false); });
+          }, 450);
+        } else {
+          ac.resume().then(function(){
+            startDrone(mGain);
+            mGain.gain.cancelScheduledValues(ac.currentTime);
+            mGain.gain.setValueAtTime(0.0001, ac.currentTime);
+            mGain.gain.linearRampToValueAtTime(0.50, ac.currentTime+0.5);
+            setPlay(true);
+          });
+        }
+      });
+    }
+
+  }());
+  </script>
+</body>
+</html>
